@@ -2,6 +2,23 @@
 
 A production-grade event-driven job application system with real-time updates and distributed architecture.
 
+## Overview
+
+- [Problem](#problem)
+- [Solution](#solution)
+- [Architecture](#architecture)
+- [Core Engineering Concepts](#core-engineering-concepts)
+- [Example Flow: Job Application](#example-flow-job-application)
+- [Tech Stack](#tech-stack)
+- [Repository Structure](#repository-structure)
+- [Run Locally](#run-locally)
+- [API Overview](#api-overview)
+- [Design Decisions](#design-decisions)
+- [Trade-offs](#trade-offs)
+- [Current Status](#current-status)
+- [Future Work](#future-work)
+- [Summary](#summary)
+
 ## Problem
 
 Traditional job platforms are often built as monoliths:
