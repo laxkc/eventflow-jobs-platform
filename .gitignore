@@ -30,3 +30,7 @@ keys/*.pem
 # Tooling and OS
 .DS_Store
 *.log
+
+# Local planning docs
+implementation_plan.md
+web_redesign_plan.md
