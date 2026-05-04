@@ -18,6 +18,7 @@ web/node_modules/
 web/.next/
 out/
 build/
+web/.git-repo-backup/
 
 # Environment and secrets
 .env
