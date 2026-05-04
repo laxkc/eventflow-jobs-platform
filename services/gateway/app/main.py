@@ -151,3 +151,58 @@ async def saved_root(request: Request):
         "/saved",
         extra_headers={"x-trace-id": request.state.trace_id, **user_headers},
     )
+
+
+# Profile + notifications live on the Auth service.
+@app.api_route("/profile", methods=["GET", "PUT"])
+async def profile_root(request: Request):
+    user_headers = await _verified_user_headers(request)
+    return await proxy(
+        request,
+        s.auth_upstream,
+        "/profile",
+        extra_headers={"x-trace-id": request.state.trace_id, **user_headers},
+    )
+
+
+@app.api_route("/notifications", methods=["GET"])
+async def notifications_root(request: Request):
+    user_headers = await _verified_user_headers(request)
+    return await proxy(
+        request,
+        s.auth_upstream,
+        "/notifications",
+        extra_headers={"x-trace-id": request.state.trace_id, **user_headers},
+    )
+
+
+@app.api_route("/notifications/{path:path}", methods=["GET", "POST"])
+async def notifications_proxy(path: str, request: Request):
+    user_headers = await _verified_user_headers(request)
+    return await proxy(
+        request,
+        s.auth_upstream,
+        f"/notifications/{path}",
+        extra_headers={"x-trace-id": request.state.trace_id, **user_headers},
+    )
+
+
+# Companies — public, no auth required.
+@app.get("/companies")
+async def companies_root(request: Request):
+    return await proxy(
+        request,
+        s.jobs_upstream,
+        "/companies",
+        extra_headers={"x-trace-id": request.state.trace_id},
+    )
+
+
+@app.api_route("/companies/{path:path}", methods=["GET"])
+async def companies_proxy(path: str, request: Request):
+    return await proxy(
+        request,
+        s.jobs_upstream,
+        f"/companies/{path}",
+        extra_headers={"x-trace-id": request.state.trace_id},
+    )

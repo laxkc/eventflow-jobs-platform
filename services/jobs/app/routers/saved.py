@@ -54,25 +54,16 @@ async def list_saved(
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> list[SavedJobOut]:
     res = await session.execute(
-        select(SavedJob)
-        .where(SavedJob.user_id == user_id)
-        .options(selectinload(SavedJob.job).selectinload(Job.company))  # type: ignore[attr-defined]
-        .order_by(SavedJob.saved_at.desc())
-    )
-    out: list[SavedJobOut] = []
-    for s in res.scalars():
-        # The relationship doesn't exist on the model — fetch via Job manually.
-        # (See note below; we hydrate the job using getattr.)
-        pass
-    # Simpler: separate query joining
-    res2 = await session.execute(
         select(SavedJob, Job)
         .join(Job, Job.id == SavedJob.job_id)
         .where(SavedJob.user_id == user_id)
         .options(selectinload(Job.company))
         .order_by(SavedJob.saved_at.desc())
     )
-    out = []
-    for s, j in res2.all():
-        out.append(SavedJobOut(job_id=s.job_id, saved_at=s.saved_at, job=j))  # type: ignore[arg-type]
-    return out
+    return [
+        SavedJobOut.model_validate(
+            {"job_id": s.job_id, "saved_at": s.saved_at, "job": j},
+            from_attributes=True,
+        )
+        for s, j in res.all()
+    ]

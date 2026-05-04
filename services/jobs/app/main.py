@@ -14,6 +14,7 @@ from services.jobs.app.config import get_settings
 from services.jobs.app.db import SessionLocal, engine
 from services.jobs.app.models import Outbox
 from services.jobs.app.routers.applications import router as applications_router
+from services.jobs.app.routers.companies import router as companies_router
 from services.jobs.app.routers.jobs import router as jobs_router
 from services.jobs.app.routers.saved import router as saved_router
 
@@ -46,6 +47,7 @@ def create_app() -> FastAPI:
     app.include_router(jobs_router)
     app.include_router(applications_router)
     app.include_router(saved_router)
+    app.include_router(companies_router)
 
     @app.get("/healthz")
     def healthz() -> dict[str, str]:

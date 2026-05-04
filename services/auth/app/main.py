@@ -14,6 +14,8 @@ from services.auth.app.config import get_settings
 from services.auth.app.db import SessionLocal, engine
 from services.auth.app.models import Outbox
 from services.auth.app.routers.auth import router as auth_router
+from services.auth.app.routers.notifications import router as notifications_router
+from services.auth.app.routers.profile import router as profile_router
 
 
 @asynccontextmanager
@@ -42,6 +44,8 @@ def create_app() -> FastAPI:
     instrument_fastapi(app)
     instrument_metrics(app, service_name="auth")
     app.include_router(auth_router)
+    app.include_router(profile_router)
+    app.include_router(notifications_router)
 
     @app.get("/healthz")
     def healthz() -> dict[str, str]:

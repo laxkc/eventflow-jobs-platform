@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Briefcase } from "lucide-react";
 import { clearTokens, useAuth } from "@/lib/auth";
+import { NotificationsBell } from "@/components/notifications/NotificationsBell";
 
 export default function Nav() {
   const router = useRouter();
@@ -19,7 +20,7 @@ export default function Nav() {
     <nav className="sticky top-0 z-30 border-b border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-950/80 backdrop-blur">
       <div className="mx-auto max-w-5xl px-4 h-14 flex items-center justify-between">
         <Link
-          href="/jobs"
+          href="/"
           className="flex items-center gap-2 font-bold text-zinc-900 dark:text-zinc-50"
         >
           <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-emerald-600 text-white">
@@ -27,9 +28,18 @@ export default function Nav() {
           </span>
           Roleup
         </Link>
-        <div className="flex gap-5 items-center text-sm">
-          <Link href="/jobs" className="text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-50">
+        <div className="flex gap-4 items-center text-sm">
+          <Link
+            href="/jobs"
+            className="text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-50"
+          >
             Jobs
+          </Link>
+          <Link
+            href="/companies"
+            className="text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-50"
+          >
+            Companies
           </Link>
           {!hydrated ? null : authed ? (
             <>
@@ -43,7 +53,14 @@ export default function Nav() {
                 href="/applications"
                 className="text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-50"
               >
-                My applications
+                Applications
+              </Link>
+              <NotificationsBell />
+              <Link
+                href="/profile"
+                className="text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-50"
+              >
+                Profile
               </Link>
               <button
                 onClick={logout}

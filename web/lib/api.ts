@@ -236,3 +236,58 @@ export const unsaveJob = (jobId: string) =>
 
 export const listSaved = () =>
   request<SavedJob[]>("/saved", { method: "GET" }, { auth: true });
+
+// ── Profile ──────────────────────────────────────────────────────────
+
+export type Profile = {
+  name: string | null;
+  headline: string | null;
+  location: string | null;
+  skills: string[];
+  links: Record<string, string>;
+  updated_at?: string | null;
+};
+
+export type ProfileIn = Omit<Profile, "updated_at">;
+
+export const getProfile = () =>
+  request<Profile>("/profile", { method: "GET" }, { auth: true });
+
+export const updateProfile = (p: ProfileIn) =>
+  request<Profile>(
+    "/profile",
+    { method: "PUT", body: JSON.stringify(p) },
+    { auth: true }
+  );
+
+// ── Notifications ────────────────────────────────────────────────────
+
+export type Notification = {
+  id: string;
+  event_type: string;
+  payload: Record<string, unknown>;
+  read_at: string | null;
+  created_at: string;
+};
+
+export const listNotifications = () =>
+  request<Notification[]>("/notifications", { method: "GET" }, { auth: true });
+
+export const unreadCount = () =>
+  request<{ count: number }>("/notifications/unread_count", { method: "GET" }, { auth: true });
+
+export const markAllRead = () =>
+  request<void>("/notifications/read-all", { method: "POST" }, { auth: true });
+
+export const markRead = (id: string) =>
+  request<void>(`/notifications/${id}/read`, { method: "POST" }, { auth: true });
+
+// ── Companies ────────────────────────────────────────────────────────
+
+export type CompanyDetail = Company & { open_roles: JobCard[] };
+
+export const listCompanies = () =>
+  request<Company[]>("/companies", { method: "GET" });
+
+export const getCompany = (slug: string) =>
+  request<CompanyDetail>(`/companies/${slug}`, { method: "GET" });
