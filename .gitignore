@@ -31,6 +31,9 @@ keys/*.pem
 .DS_Store
 *.log
 
+# Demo recording raw output (regenerable; canonical assets live in media/)
+web/recordings/
+
 # Local planning docs
 implementation_plan.md
 web_redesign_plan.md

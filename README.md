@@ -2,6 +2,10 @@
 
 A production-grade event-driven job application system with real-time updates and distributed architecture.
 
+![Roleup demo walkthrough](media/roleup-demo.gif)
+
+[▶ Watch full-quality MP4](media/roleup-demo.mp4)
+
 ## Overview
 
 - [Problem](#problem)
